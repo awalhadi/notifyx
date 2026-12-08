@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotifyX job progress demo</title>
+<link rel="stylesheet" href="../dist/notifyx.min.css">
+<main>
+  <h1>Report generation</h1>
+  <p>The demo simulates a report job. Run it normally, cancel it, or simulate a failure and retry.</p>
+  <label><input id="fail" type="checkbox"> Simulate a failure</label>
+  <button id="start">Generate report</button>
+  <button id="cancel" disabled>Cancel</button>
+</main>
+<script type="module">
+  import NotifyX from "../dist/notifyx.es.js";
+
+  const start = document.querySelector("#start");
+  const cancel = document.querySelector("#cancel");
+  const fail = document.querySelector("#fail");
+  const steps = ["Collecting data…", "Writing summary…", "Formatting report…"];
+  let timer;
+
+  start.addEventListener("click", () => {
+    const shouldFail = fail.checked;
+    let step = 0;
+    const toast = NotifyX.stream({ loadingMessage: steps[step] });
+
+    start.disabled = true;
+    cancel.disabled = false;
+
+    function finish(label) {
+      clearInterval(timer);
+      cancel.disabled = true;
+      cancel.onclick = null;
+      start.disabled = false;
+      start.textContent = label;
+    }
+
+    cancel.onclick = () => {
+      toast.dismiss();
+      NotifyX.info("Report generation canceled");
+      finish("Generate report");
+    };
+
+    timer = setInterval(() => {
+      step += 1;
+      if (shouldFail && step === 2) {
+        toast.error("Report generation failed. Uncheck the failure option to retry.");
+        finish("Retry");
+      } else if (step === steps.length) {
+        toast.success("Report ready");
+        finish("Generate report");
+      } else {
+        toast.set(steps[step]);
+      }
+    }, 900);
+  });
+</script>
+</html>

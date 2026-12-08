@@ -82,3 +82,11 @@ Check the size of `dist/notifyx.min.js`. If your PR increases the bundle size si
 4. **Submit PR**: Include screenshots/GIFs for any UI/UX changes!
 
 Thank you for helping us build the best notification library for the AI era! 🚀
+
+## npm releases
+
+Configure GitHub Actions under the `notifyx` package settings on npmjs.com
+using the repository `awalhadi/notifyx` and workflow filename `publish.yml`.
+Set the intended new version in `package.json` before running **Publish to
+npm** from the release branch. The workflow verifies a clean consumer install
+before publishing. See [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).

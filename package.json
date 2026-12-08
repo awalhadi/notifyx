@@ -26,9 +26,10 @@
     "vite-plugin-dts": "^4.0.0",
     "vite-tsconfig-paths": "^5.1.4"
   },
-  "description": "AI-native toast notification library — premium glassmorphism design, 5 animations, streaming AI support, priority queue, zero dependencies, < 7KB gzipped.",
+  "description": "Framework-agnostic toast notifications with AI streaming, a priority queue, and zero runtime dependencies.",
   "files": [
     "dist/*.js",
+    "dist/*.cjs",
     "dist/*.css",
     "dist/*.d.ts",
     "README.md",
@@ -81,5 +82,10 @@
     "dev": "vite",
     "prepare": "bun run build:all"
   },
-  "sideEffects": false
+  "sideEffects": [
+    "**/*.css",
+    "./dist/notifyx.es.js",
+    "./dist/notifyx.cjs",
+    "./dist/notifyx.min.js"
+  ]
 }

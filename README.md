@@ -34,7 +34,6 @@ NotifyX v4 is engineered from the ground up to solve the challenges of modern we
 | **Vanilla JS Support** |         ✅         |       ❌        |   ❌    |    partial     |
 | **Priority Queue**     |         ✅         |       ❌        |   ❌    |       ❌       |
 | **Zero Dependencies**  |         ✅         |       ✅        |   ✅    |       ❌       |
-| **Bundle < 7KB**       |         ✅         |       ✅        |   ✅    |       ❌       |
 
 ---
 
@@ -92,10 +91,13 @@ It renders elegantly with a custom `✦` icon, specialized color palettes, and a
 
 ## 🌊 Streaming API
 
-LLMs stream responses token-by-token. NotifyX's `StreamingBridge` ensures smooth, jank-free progressive text rendering.
+See the [job progress guide](docs/ai.md) for cancellation, retry, and a runnable demo.
+
+LLMs stream responses token-by-token. NotifyX can update one toast as a stream progresses.
 
 ```javascript
-const stream = NotifyX.stream("Thinking...", {
+const stream = NotifyX.stream({
+  loadingMessage: "Thinking...",
   ai: { model: "gpt-4o", streaming: true },
   position: "bottom-right",
 });

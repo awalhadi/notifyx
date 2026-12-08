@@ -25,7 +25,7 @@ echo "📦 Checking build outputs..."
 echo ""
 
 # Check required files
-REQUIRED_FILES=("dist/notifyx.es.js" "dist/notifyx.min.js" "dist/notifyx.min.css" "dist/index.d.ts")
+REQUIRED_FILES=("dist/notifyx.es.js" "dist/notifyx.min.js" "dist/notifyx.min.css" "dist/index.d.ts" "dist/notifyx.cjs")
 
 for file in "${REQUIRED_FILES[@]}"; do
   if [ -f "$file" ]; then
@@ -56,7 +56,7 @@ if command -v gzip &> /dev/null; then
   printf "  CSS:  %'d bytes (raw) | %'d bytes (gzip)\n" "$css_size" "$css_gzip"
   
   # Size check
-  if [ "$umd_gzip" -gt 2048 ]; then
+  if [ "$umd_gzip" -gt 7000 ]; then
     echo -e "\n${YELLOW}⚠️  UMD gzipped size is above 7KB target${NC}"
   fi
 else
@@ -77,7 +77,7 @@ if command -v jq &> /dev/null; then
   [ "$main" == "dist/notifyx.cjs" ] && echo -e "${GREEN}✓${NC} main: $main" || echo -e "${RED}✗${NC} main: $main"
   [ "$module" == "dist/notifyx.es.js" ] && echo -e "${GREEN}✓${NC} module: $module" || echo -e "${RED}✗${NC} module: $module"
   [ "$types" == "./dist/index.d.ts" ] && echo -e "${GREEN}✓${NC} types: $types" || echo -e "${RED}✗${NC} types: $types"
-  [ "$sideEffects" == "false" ] && echo -e "${GREEN}✓${NC} sideEffects: $sideEffects" || echo -e "${RED}✗${NC} sideEffects: $sideEffects"
+  jq -e '.sideEffects | index("**/*.css") != null' package.json >/dev/null && echo -e "${GREEN}✓${NC} sideEffects: $sideEffects" || echo -e "${RED}✗${NC} sideEffects: $sideEffects"
 else
   echo "Install 'jq' for detailed package.json validation"
 fi
@@ -125,7 +125,7 @@ echo ""
 echo "✅ Build verification complete!"
 echo ""
 echo "💡 Tips:"
-echo "  - Keep UMD gzipped size under 2KB"
+echo "  - Keep UMD gzipped size under 7 kB"
 echo "  - Run 'bun run build:all' before publishing"
 echo "  - Check bundle size after each feature addition"
 echo ""
